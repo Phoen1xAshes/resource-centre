@@ -13,6 +13,12 @@ l = [
     ["L003", "HP Pavilion Plus 14", "Yes", ""],
 ]
 
+def count_available(items):
+    count = 0
+    for item in items:
+        if item[2] == "Yes":
+            count = count + 1
+    return count
 
 def menu():
     x = -1
@@ -113,6 +119,9 @@ def go():
             print("\nItem types:")
             print("1. Digital Camera")
             print("2. Laptop")
+            print("4. Return item")
+            print("5. Show how many items are available")
+            print("0. Quit")
             t = int(input("Enter option to select item type >"))
             if t == 1:
                 tag = input("Enter asset tag >")
@@ -130,6 +139,14 @@ def go():
                         print("Laptop", tag, "returned.")
             else:
                 print("Invalid item type.")
+
+        elif x == 5:
+            print("")
+            print("==============================================")
+            print("Available items")
+            print("==============================================")
+            print("Cameras available:", count_available(c))
+            print("Laptops available:", count_available(l))
 
         else:
             print("Invalid choice.")
